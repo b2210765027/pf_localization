@@ -491,10 +491,12 @@ Transformation (World → Camera):
 - RViz performance is acceptable for the current number of markers, though frame rate may drop while many trajectory markers accumulate.
 
 ## 7. Media to Include
-- Screenshot: initial spread of particles
-- Screenshot: partial convergence
-- Screenshot: final converged state
 - Short demo video of the full simulation run
+  
+
+https://github.com/user-attachments/assets/cb32c0ac-f2c9-4fb0-a571-dbed6af77ab7
+
+
 
 ## 8. Repository Link
 - GitHub repository: <add your link here>
