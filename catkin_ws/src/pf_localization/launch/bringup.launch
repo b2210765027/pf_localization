@@ -1,0 +1,49 @@
+<launch>
+  <!-- let Gazebo find our apriltag model -->
+  <env name="GAZEBO_MODEL_PATH"
+       value="$(find pf_localization)/models:$(optenv GAZEBO_MODEL_PATH)"/>
+
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name"   value="$(find pf_localization)/worlds/room.world"/>
+    <arg name="paused"       value="false"/>
+    <arg name="use_sim_time" value="true"/>
+    <arg name="gui"          value="true"/>
+  </include>
+
+  <param name="robot_description"
+         command="$(find xacro)/xacro $(find pf_localization)/urdf/robot.urdf.xacro"/>
+
+  <node name="spawn_robot" pkg="gazebo_ros" type="spawn_model" output="screen"
+        args="-urdf -param robot_description -model pfbot -x 0 -y 0 -z 0.08"/>
+
+  <node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher"/>
+  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher"/>
+
+  <!-- Rectify camera image for tag detection -->
+  <node pkg="image_proc" type="image_proc" name="image_proc" output="screen">
+    <remap from="image_raw" to="/camera/image_raw"/>
+    <remap from="camera_info" to="/camera/camera_info"/>
+  </node>
+
+  <!-- AprilTag detector -->
+  <node pkg="apriltag_ros" type="apriltag_ros_continuous_node" name="apriltag_ros_continuous_node" output="screen">
+    <remap from="image_rect" to="/image_rect"/>
+    <remap from="camera_info" to="/camera/camera_info"/>
+    <param name="tag_family" type="str" value="tag36h11"/>
+    <param name="tag_threads" type="int" value="4"/>
+    <param name="tag_decimate" type="double" value="1.0"/>
+    <param name="tag_blur" type="double" value="0.0"/>
+    <param name="tag_refine_edges" type="int" value="1"/>
+    <!-- Required for this project: all physical tags share the same ID. -->
+    <param name="remove_duplicates" type="bool" value="false"/>
+    <param name="tag_debug" type="int" value="0"/>
+    <param name="publish_tag_detections_image" type="bool" value="false"/>
+    <rosparam param="standalone_tags">[{id: 0, size: 0.15, name: tag_0}]</rosparam>
+  </node>
+
+  <!-- Particle filter -->
+  <node name="particle_filter" pkg="pf_localization" type="particle_filter_node.py" output="screen"/>
+
+  <!-- RViz for visualization -->
+  <node name="rviz" pkg="rviz" type="rviz" args="-d $(find pf_localization)/config/pf.rviz" output="screen"/>
+</launch>

@@ -1,0 +1,4 @@
+pf_localization
+/catkin_ws/devel/.private/pf_localization/share/pf_localization/cmake/pf_localizationConfig.cmake /catkin_ws/devel/share/pf_localization/cmake/pf_localizationConfig.cmake
+/catkin_ws/devel/.private/pf_localization/share/pf_localization/cmake/pf_localizationConfig-version.cmake /catkin_ws/devel/share/pf_localization/cmake/pf_localizationConfig-version.cmake
+/catkin_ws/devel/.private/pf_localization/lib/pkgconfig/pf_localization.pc /catkin_ws/devel/lib/pkgconfig/pf_localization.pc

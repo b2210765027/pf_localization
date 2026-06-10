@@ -1,0 +1,48 @@
+# Git ignore file for ROS catkin workspace
+
+# Build artifacts
+build/
+devel/
+install/
+catkin_ws/build/
+catkin_ws/devel/
+catkin_ws/install/
+
+# Gazebo and simulator
+*.db
+.gazebo/
+.ignition/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+*.egg
+
+# IDE and editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# ROS
+.rosinstall_generated
+CATKIN_IGNORE
+
+# Docker
+.dockerignore
+
+# Archives
+*.zip
+*.tar.gz
+*.tar
+
+# Misc
+.env
+secrets/
+*.sublime-project

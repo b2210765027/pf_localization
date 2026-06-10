@@ -1,0 +1,81 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <world name="room">
+    <include><uri>model://sun</uri></include>
+    <include><uri>model://ground_plane</uri></include>
+
+    <model name="walls">
+      <static>true</static>
+      <link name="north">
+        <pose>0 2 0.5 0 0 0</pose>
+        <collision name="c"><geometry><box><size>6.2 0.1 1.0</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>6.2 0.1 1.0</size></box></geometry>
+          <material><ambient>0.9 0.9 0.9 1</ambient><diffuse>0.9 0.9 0.9 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="south">
+        <pose>0 -2 0.5 0 0 0</pose>
+        <collision name="c"><geometry><box><size>6.2 0.1 1.0</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>6.2 0.1 1.0</size></box></geometry>
+          <material><ambient>0.9 0.9 0.9 1</ambient><diffuse>0.9 0.9 0.9 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="east">
+        <pose>3 0 0.5 0 0 0</pose>
+        <collision name="c"><geometry><box><size>0.1 4.0 1.0</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.1 4.0 1.0</size></box></geometry>
+          <material><ambient>0.9 0.9 0.9 1</ambient><diffuse>0.9 0.9 0.9 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="west">
+        <pose>-3 0 0.5 0 0 0</pose>
+        <collision name="c"><geometry><box><size>0.1 4.0 1.0</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.1 4.0 1.0</size></box></geometry>
+          <material><ambient>0.9 0.9 0.9 1</ambient><diffuse>0.9 0.9 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <include>
+      <uri>model://apriltag</uri>
+      <name>tag0</name>
+      <pose>-2.92 -0.50 0.40 0 0 0.0</pose>
+    </include>
+    <include>
+      <uri>model://apriltag</uri>
+      <name>tag1</name>
+      <pose>-2.92 1.40 0.40 0 0 0.0</pose>
+    </include>
+    <include>
+      <uri>model://apriltag</uri>
+      <name>tag2</name>
+      <pose>2.92 -1.30 0.40 0 0 3.14159</pose>
+    </include>
+    <include>
+      <uri>model://apriltag</uri>
+      <name>tag3</name>
+      <pose>2.92 0.80 0.40 0 0 3.14159</pose>
+    </include>
+    <include>
+      <uri>model://apriltag</uri>
+      <name>tag4</name>
+      <pose>-1.00 -1.92 0.40 0 0 1.5708</pose>
+    </include>
+    <include>
+      <uri>model://apriltag</uri>
+      <name>tag5</name>
+      <pose>2.20 -1.92 0.40 0 0 1.5708</pose>
+    </include>
+    <include>
+      <uri>model://apriltag</uri>
+      <name>tag6</name>
+      <pose>-2.00 1.92 0.40 0 0 -1.5708</pose>
+    </include>
+    <include>
+      <uri>model://apriltag</uri>
+      <name>tag7</name>
+      <pose>0.50 1.92 0.40 0 0 -1.5708</pose>
+    </include>
+
+  </world>
+</sdf>

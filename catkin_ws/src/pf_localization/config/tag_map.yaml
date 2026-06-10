@@ -1,0 +1,12 @@
+# Known world poses of the 8 AprilTags (all share id 0). Used by the filter.
+tag_size: 0.15
+tags:
+  - {id: 0, x: -2.92, y: -0.50, z: 0.40, yaw: 0.0}
+  - {id: 0, x: -2.92, y: 1.40, z: 0.40, yaw: 0.0}
+  - {id: 0, x: 2.92, y: -1.30, z: 0.40, yaw: 3.14159}
+  - {id: 0, x: 2.92, y: 0.80, z: 0.40, yaw: 3.14159}
+  - {id: 0, x: -1.00, y: -1.92, z: 0.40, yaw: 1.5708}
+  - {id: 0, x: 2.20, y: -1.92, z: 0.40, yaw: 1.5708}
+  - {id: 0, x: -2.00, y: 1.92, z: 0.40, yaw: -1.5708}
+  - {id: 0, x: 0.50, y: 1.92, z: 0.40, yaw: -1.5708}
+
